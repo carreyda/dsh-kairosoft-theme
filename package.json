@@ -23,6 +23,10 @@
     "test": "node scripts/build.mjs --check && node --test tests/theme.test.mjs"
   },
   "keywords": ["dsh-plugin", "dsh-bundle", "theme", "kairosoft"],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "author": "carreyda",
   "license": "MIT",
   "repository": {
