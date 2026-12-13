@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搬家小屋 · DSH 主题预览</title>
+<link rel="stylesheet" href="cottage.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<div class="cottage" data-theme="light" data-view="welcome" data-collapsed="false">
+  <div class="room" aria-hidden="true"><div class="mover pink"></div><div class="mover yellow"></div></div>
+  <aside>
+    <div class="brand"><i data-icon="house"></i>搬家小屋</div>
+    <button class="new" data-route="welcome"><i data-icon="plus"></i>新会话</button>
+    <div class="group">工作区</div>
+    <div class="project"><i data-icon="folder"></i>主题插件</div>
+    <button class="recent" data-route="chat">昼夜主题设计</button>
+    <div class="group">预览</div>
+    <button data-action="scene"><i data-icon="image"></i>查看纯场景</button>
+    <button data-action="toggle"><i data-icon="moon"></i><span class="toggle-label">切换到夜晚</span></button>
+    <button class="last" data-action="settings"><i data-icon="sliders"></i>外观设置</button>
+  </aside>
+  <main>
+    <header>
+      <button class="collapse square" data-action="collapse" title="切换侧栏"><i data-icon="panel"></i></button>
+      <div class="tabs">
+        <button data-route="welcome">新会话</button>
+        <button data-route="chat">长对话</button>
+      </div>
+      <div class="tools">
+        <button class="square" data-action="scene" title="查看纯场景，点击场景返回"><i data-icon="image"></i></button>
+        <button class="square" data-action="toggle" title="切换昼夜"><i data-icon="moon"></i></button>
+        <button class="square" data-action="settings" title="外观设置"><i data-icon="sliders"></i></button>
+      </div>
+    </header>
+    <section class="desk">
+      <article>
+        <p class="query">切换到夜晚时，怎样保留房间里的暖光？</p>
+        <h2>给同一个房间换一盏灯</h2>
+        <p>白天，阳光从右侧拱窗照进来。夜晚，窗边只留一点蓝色月光，左侧的落地灯照亮沙发和小猫。把这两张图放在同一个位置，切换主题时，家具和人物就能留在原位。</p>
+        <h3>让文字有一块安静的背景</h3>
+        <p>长对话中，沿着正文两边加一层渐变，颜色向外逐渐变淡。窗口宽度变化时，渐变跟随输入框的边缘移动。</p>
+        <div class="snippet">
+          <div class="caption">CSS<button id="copy"><i data-icon="copy"></i>复制</button></div>
+          <pre><code><b>.cottage[data-theme="dark"]</b> {
+  <em>--room-base</em>: #141c2a;
+  <em>--room-text</em>: #f1f4f9;
+  <em>--room-accent</em>: #ffbd77;
+}</code></pre>
+        </div>
+        <h3>给两个角色留出空间</h3>
+        <p>粉色小人站在沙发旁，黄色小人站在窗边。两个人的鞋底对齐到同一条地板线，脚下加一层柔和的接触阴影。</p>
+        <p>窄窗口优先保留阅读宽度。收起左栏后，人物会自动移到新的两侧空隙中。</p>
+        <p class="finish"><i data-icon="check"></i>已完成</p>
+      </article>
+      <div class="compose-area">
+        <h1>今天想做点什么？</h1>
+        <div class="composer">
+          <textarea aria-label="预览输入框" rows="2" placeholder="发送消息或创建任务，@ 文件或对话"></textarea>
+          <div class="lower"><i data-icon="plus"></i><span>标准模式</span><span class="model">DSH</span><button class="send" aria-label="查看长对话示例" title="查看长对话示例" data-route="chat"><i data-icon="arrow"></i></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <button class="return" title="返回预览" aria-label="返回预览"></button>
+  <dialog aria-label="外观设置">
+    <div class="dialog-head"><strong>外观设置</strong><button class="square" data-action="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+    <div class="settings">
+      <div class="field">主题模式</div>
+      <div class="choices">
+        <button data-mode="light"><i data-icon="sun"></i>浅色</button>
+        <button data-mode="dark"><i data-icon="moon"></i>深色</button>
+        <button data-mode="auto"><i data-icon="screen"></i>跟随系统</button>
+      </div>
+      <div class="field">界面配色</div>
+      <div class="swatches"></div>
+      <div class="setting-row"><label for="actors">显示搬家小人</label><input type="checkbox" id="actors" checked></div>
+    </div>
+  </dialog>
+</div>
+<script src="preview.js"></script>
+</body>
+</html>

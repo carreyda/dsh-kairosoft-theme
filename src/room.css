@@ -1,0 +1,111 @@
+/* One isolated stacking context keeps the artwork behind DSH's grid, title
+   bar and pointer targets, including while the right dock is moving. */
+#root :has(> [data-kairosoft-scene]) {
+  isolation: isolate;
+  background: var(--dsw-alias-bg-base);
+}
+
+[data-kairosoft-scene] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: var(--dsw-alias-bg-base);
+  --kr-ground: rgb(74 35 12 / 49%);
+  --kr-pink-light: brightness(.99) saturate(.93);
+  --kr-yellow-light: brightness(1.02) saturate(.93);
+  --kr-veil: 255 252 245;
+  --kr-position: calc(50% + var(--kr-pan, 0px)) 85%;
+}
+
+body[data-ds-dark-theme] [data-kairosoft-scene] {
+  --kr-ground: rgb(5 6 16 / 83%);
+  --kr-pink-light: brightness(.79) saturate(.85);
+  --kr-yellow-light: brightness(.65) saturate(.74) hue-rotate(-5deg);
+  --kr-veil: 15 24 40;
+}
+
+[data-kairosoft-scene] img {
+  display: block;
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-kairosoft-scene]:not([data-ready]) { visibility: hidden; }
+[data-kairosoft-scene] :is(.kr-day, .kr-night) {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: var(--kr-position);
+  /* The only overflow strip is behind the frosted navigation rail. */
+  background-repeat: repeat-x;
+}
+
+/* The opaque day image stays under the night image during the crossfade. */
+.kr-night { opacity: 0; }
+body[data-ds-dark-theme] .kr-night { opacity: 1; }
+
+/* Keep the same soft light on the wall before and after the first message. */
+.kr-veil {
+  position: absolute;
+  inset-block: 0;
+  background: radial-gradient(ellipse 55% 38% at center, rgb(var(--kr-veil) / 27%), transparent);
+}
+
+[data-kairosoft-scene][data-view="panel"] :is(.kr-veil, .kr-mover) { display: none; }
+
+.kr-mover {
+  position: absolute;
+  bottom: 11%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.kr-mover::before {
+  content: "";
+  position: absolute;
+  bottom: -3%;
+  left: 7%;
+  width: 83%;
+  height: 8%;
+  background: radial-gradient(ellipse, var(--kr-ground), transparent 70%);
+}
+
+/* Alpha > 16, measured in the unmodified WebPs. Use the visible silhouette
+   as the positioning box. The full image extends beyond it by its padding. */
+.kr-mover[data-actor="pink"] { aspect-ratio: 864 / 1303; }
+.kr-mover[data-actor="yellow"] { aspect-ratio: 724 / 1214; }
+.kr-pink {
+  width: calc(100% * 1154 / 864);
+  height: auto;
+  left: calc(-100% * 128 / 864);
+  top: calc(-100% * 33 / 1303);
+  filter: var(--kr-pink-light) drop-shadow(0 3px 2px rgb(40 19 13 / 16%));
+}
+
+.kr-yellow {
+  width: calc(100% * 1086 / 724);
+  height: auto;
+  left: calc(-100% * 204 / 724);
+  top: calc(-100% * 94 / 1214);
+  filter: var(--kr-yellow-light) drop-shadow(0 3px 2px rgb(40 19 13 / 16%));
+}
+
+@media (max-aspect-ratio: 3/2) {
+  [data-kairosoft-scene] { --kr-position: 58% bottom; }
+}
+@media (max-aspect-ratio: 1/1) {
+  [data-kairosoft-scene] { --kr-position: 68% bottom; }
+}
+@media (min-aspect-ratio: 21/9) {
+  [data-kairosoft-scene] { --kr-position: calc(50% + var(--kr-pan, 0px)) 82%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kr-night { transition: opacity 400ms ease-in-out; }
+  .kr-mover img { transition: filter 350ms ease-in-out; }
+}

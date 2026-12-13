@@ -1,2 +1,2 @@
-/** Host half of the theme bundle; the client module owns every visual change. */
+// Cordis loads the host entry. The theme is applied by the web client.
 export function apply() {}

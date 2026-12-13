@@ -1,7 +1,7 @@
 {
   "name": "dsh-kairosoft-theme",
-  "version": "0.6.0",
-  "description": "Six Kairosoft themes for DeepSeek Harness: onsen, moving day, kingdom, water park, new-year mall and ski resort, switchable from a lantern panel.",
+  "version": "0.8.1",
+  "description": "住宅梦物语 · 搬家小屋，跟随 DeepSeek Harness 外观切换午后暖阳与月夜小屋。",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -9,24 +9,24 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale", "icon.svg", "NOTICE"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
       "platform": "web",
-      "immediately": true
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-theme"]
     }
   },
-  "engines": { "dsh": ">=0.2.0" },
-  "keywords": ["dsh-plugin", "dsh-bundle", "theme", "kairosoft", "onsen", "home"],
-  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --check && node --test tests/theme.test.mjs"
+  },
+  "keywords": ["dsh-plugin", "dsh-bundle", "theme", "kairosoft"],
   "author": "carreyda",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/carreyda/dsh-kairosoft-theme.git"
-  },
-  "homepage": "https://github.com/carreyda/dsh-kairosoft-theme#readme",
-  "bugs": {
-    "url": "https://github.com/carreyda/dsh-kairosoft-theme/issues"
   }
 }

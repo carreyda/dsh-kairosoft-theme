@@ -1,0 +1,181 @@
+/* 搬家小屋 · 主题变量与场景层。给外层容器设置 data-theme 和 data-view。 */
+.cottage[data-theme="light"] {
+  color-scheme: light;
+  --room-art: url("assets/day.png");
+  --room-base: #f8f6f2;
+  --room-panel: #fffefa;
+  --room-raised: #ffffff;
+  --room-inset: #f0eeea;
+  --room-text: #282523;
+  --room-muted: #635d57;
+  --room-faint: #786f66;
+  --room-line: #e2ddd6;
+  --room-border: #bcb2a9;
+  --room-accent: #a0441d;
+  --room-button: #b74e21;
+  --room-button-hover: #9a3e17;
+  --room-on-button: #ffffff;
+  --room-hover: #eeeae4;
+  --room-active: #fbe5d5;
+  --room-selected: #833814;
+  --room-focus: #bc551d;
+  --room-code: #f3f1ed;
+  --room-link: #175e82;
+  --room-success: #236348;
+  --room-warn: #82520e;
+  --room-error: #af3235;
+  --room-sidebar: rgb(255 253 248 / 86%);
+  --room-bar: rgb(255 253 248 / 82%);
+  --room-input: rgb(255 254 251 / 89%);
+  --room-glint: rgb(255 255 255 / 80%);
+  --room-veil: 255 252 245;
+  --room-shade: rgb(34 27 17 / 32%);
+  --room-shadow: 0 12px 40px #6b3a1621, 0 2px 5px #52300c0a;
+  --room-ground: rgb(74 35 12 / 49%);
+  --room-hero: #3f291e;
+  --room-pink-light: brightness(.99) saturate(.93);
+  --room-yellow-light: brightness(1.02) saturate(.93);
+}
+
+.cottage[data-theme="dark"] {
+  color-scheme: dark;
+  --room-art: url("assets/night.png");
+  --room-base: #141c2a;
+  --room-panel: #1c2636;
+  --room-raised: #253144;
+  --room-inset: #131c2a;
+  --room-text: #f1f4f9;
+  --room-muted: #b9c4d4;
+  --room-faint: #a2aec1;
+  --room-line: #354357;
+  --room-border: #53647d;
+  --room-accent: #ffbd77;
+  --room-button: #ffb565;
+  --room-button-hover: #ffca8b;
+  --room-on-button: #33200f;
+  --room-hover: #2a374a;
+  --room-active: #443529;
+  --room-selected: #ffd09b;
+  --room-focus: #ffbb72;
+  --room-code: #101825;
+  --room-link: #92cdfa;
+  --room-success: #83d7b2;
+  --room-warn: #ffd18f;
+  --room-error: #ff989a;
+  --room-sidebar: rgb(14 22 37 / 83%);
+  --room-bar: rgb(16 24 40 / 78%);
+  --room-input: rgb(32 43 62 / 86%);
+  --room-glint: rgb(210 225 255 / 19%);
+  --room-veil: 15 24 40;
+  --room-shade: rgb(4 9 19 / 53%);
+  --room-shadow: 0 14px 42px #04081c47, 0 2px 5px #03060e20;
+  --room-ground: rgb(5 6 16 / 83%);
+  --room-hero: #fff6e6;
+  --room-pink-light: brightness(.79) saturate(.85);
+  --room-yellow-light: brightness(.65) saturate(.74) hue-rotate(-5deg);
+}
+
+/* --rail 为左栏实宽，--column 为包含输入框在内的对话区宽度。 */
+.cottage {
+  --rail: clamp(188px, 11vw, 244px);
+  --column: min(780px, 44vw, calc(100vw - var(--rail) - 40px));
+  --wing: calc((100vw - var(--rail) - var(--column)) / 2);
+  --breathing: clamp(24px, 3.1vw, 56px);
+  position: relative;
+  isolation: isolate;
+  background: var(--room-base);
+  color: var(--room-text);
+}
+.cottage[data-collapsed="true"] { --rail: 0px; }
+.room {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--room-art) center bottom / 100% 100% no-repeat;
+}
+.room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--room-veil) / .045);
+}
+/* 本层只覆盖对话列和两侧渐隐带，避免向整个窗口叠色。 */
+.cottage[data-view="chat"] .room::after {
+  content: "";
+  position: absolute;
+  --fade: min(15vw, var(--wing));
+  top: 0;
+  bottom: 0;
+  left: calc(var(--rail) + var(--wing) - var(--fade));
+  width: calc(var(--column) + 2 * var(--fade));
+  background: linear-gradient(90deg, transparent,
+    rgb(var(--room-veil) / .93) var(--fade),
+    rgb(var(--room-veil) / .93) calc(100% - var(--fade)), transparent);
+}
+.mover {
+  position: absolute;
+  z-index: 1;
+  bottom: 11%;
+  width: min(calc(var(--wing) - 2 * var(--breathing)), 29vh);
+  aspect-ratio: 862 / 1302;
+  transform: translateX(-50%);
+}
+.mover::before {
+  content: "";
+  position: absolute;
+  bottom: -2.8%;
+  left: 6%;
+  width: 86%;
+  height: 8%;
+  background: radial-gradient(ellipse, var(--room-ground), transparent 69%);
+}
+.mover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  filter: var(--light) drop-shadow(0 3px 2px #28130d2e);
+}
+/* 背景定位扣除源 WebP 四周透明留白，按鞋底对齐。 */
+.mover.pink {
+  left: calc(var(--rail) + var(--wing) * .51);
+  --light: var(--room-pink-light);
+}
+.mover.pink::after {
+  background-image: url("assets/pink.webp");
+  background-size: 133.88% auto;
+  background-position: 44.18% 54.1%;
+}
+.mover.yellow {
+  left: calc(100% - var(--wing) * .48);
+  aspect-ratio: 722 / 1212;
+  width: min(calc(var(--wing) - 2 * var(--breathing)), 27.2vh);
+  --light: var(--room-yellow-light);
+}
+.mover.yellow::after {
+  background-image: url("assets/yellow.webp");
+  background-size: 150.42% auto;
+  background-position: 56.32% 40.25%;
+}
+.cottage[data-view="scene"] {
+  --rail: 0px;
+  --column: 48vw;
+}
+.cottage[data-view="scene"] .room::before { background: transparent; }
+@media (max-width: 1100px) {
+  .cottage { --rail: 0px; --column: 52vw; }
+}
+@media (max-width: 720px), (max-aspect-ratio: 1/1) {
+  .cottage { --rail: 0px; --column: calc(100vw - 32px); }
+  .room { background-size: cover; background-position: 68% bottom; }
+  .cottage .mover { width: min(26vw, 17vh); bottom: 5%; }
+  .cottage .pink { left: 23%; }
+  .cottage .yellow { left: 77%; }
+  .cottage[data-view="chat"] .mover { display: none; }
+  .cottage[data-view="chat"] .room::after { inset: 0; width: auto; background: rgb(var(--room-veil) / .92); }
+}
+@media (min-aspect-ratio: 21/9) {
+  .room { background-size: cover; background-position: 50% 82%; }
+}
